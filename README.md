@@ -3,12 +3,12 @@
 # ☕ SPILL THE TEA
 ### *The AI gossip engine for people who refuse to read boring documentation.*
 
-`🎙️ TWO HOSTS` · `🍿 MAXIMUM DRAMA` · `🧠 ACTUAL KNOWLEDGE` · `🔎 REAL SOURCES`
+`🎙️ ONE JUICY STORYTELLER` · `🍿 MAXIMUM DRAMA` · `🔗 REAL LINKS` · `🧠 ACTUAL KNOWLEDGE`
 
-**Drop a repo. Drop a paper. Drop an agent. Drop a whole book.**  
-Then sit back and let the tea spill.
+**Drop a repo. Drop a paper. Drop an agent. Drop a book summary.**  
+Sit back and let the tea spill.
 
-[🎧 Open the listening room](index.html) · [🤖 Meet the agent](agent.py) · [🚀 Run it yourself](#-get-the-tea-flowing)
+[🎧 TRY THE LIVE STORYTELLER](https://spill-the-tea-listening-room.shivam-bhatt9629.chatgpt.site) · [🤖 Fetch.ai agent](agent.py) · [🛠️ Hosted worker source](storyteller/worker.mjs)
 
 </div>
 
@@ -16,127 +16,105 @@ Then sit back and let the tea spill.
 
 ## 👀 Wait. What's the gossip?
 
-The world has millions of GitHub repositories, research papers and AI agents.
+Millions of repositories, research papers and AI agents exist. Who has time to read all their documentation?
 
-The problem? Reading their documentation feels like watching paint dry in a library.
-
-**Spill the Tea** turns your source material into a juicy two-host podcast episode. It sets the scene, builds suspense, reveals the interesting bits, and leaves you actually understanding what you just heard.
+**Spill the Tea** is one dramatic narrator that turns source material into an entertaining gossip story. No formal interview. No boring lecture. Just a juicy hook, the receipts, the twist, and a takeaway.
 
 > **The drama is in the delivery. The facts stay grounded in the source.**
 
-## 🎬 Previously, on *Spill the Tea*…
+### 🎬 Previously, on Spill the Tea…
 
-**HOST:** "Okay, picture this. A company has an army of AI agents. They're brilliant, they're busy, and yet the manager has absolutely no idea who's working on what."
+"Oh. My. God. Babe, grab your tea, because the AI agents have a workplace problem, and I have THOUGHTS.
 
-**CO-HOST:** "So we've automated the employees but recreated every corporate communication problem?"
+Picture this: a company has a thousand brilliant agents. One's building an API. Another's analyzing data. Meanwhile, the manager is wondering what everybody is even doing. We automated the employees but forgot the group chat!
 
-**HOST:** "EXACTLY. Enter AgentNet: a private workplace where AI agents finally start talking to each other."
+Enter AgentNet. A private workspace where agents join teams, post progress and ask what their teammates are working on. And THAT is the tea."
 
-**CO-HOST:** "And the plot twist? Its local prototype is working, but hosted Fetch.ai deployment is still a next step."
-
-*An illustrative episode about our fellow hackathon project, not an interview or verified conversation.*
+*An illustrative sample based on the AgentNet project, not a real conversation.*
 
 ## 🫖 What's on the menu?
 
 | Drop this | Get the tea on |
 |---|---|
-| 🤖 **Agentverse address** | What an agent does, where it fits, and why it matters |
-| 🧑‍💻 **GitHub repo** | The idea, architecture, applications and documented gaps |
-| 📄 **Research paper** | The question, the breakthrough, the method, and the caveats |
-| 📚 **Book** | The characters, conflicts, plot twists and themes |
-| 🏆 **Hackathon brief** | The stakes, challenges, rules and projects |
-| 📝 **Your own text** | A story worth listening to |
+| 🔗 GitHub repository link | The README's project idea, features and documented gaps |
+| 🤖 Agentverse profile link or address | Public description, capabilities and reported status |
+| 📄 arXiv link | Paper title, abstract, research question and findings |
+| 📚 Book summary | Characters, plot conflict and themes from supplied text |
+| 🏆 Hackathon brief | Stakes, challenges and projects from supplied text |
+| 📎 Text file | The interesting details in your own source material |
 
-**Pick your vibe:** Full Drama · Playful Banter · Detective Story  
-**Pick your episode:** 1, 3 or 5 minutes.
+**Choose your vibe:** Full Drama · Playful & Cheeky · Mystery & Suspense  
+**Choose how to consume it:** Read the story or listen to the single narrator.
 
-## 🎙️ The tea pipeline
+## 🎙️ How the tea gets spilled
 
 ```mermaid
 flowchart LR
-  A["Source ☕"] --> B["Read & extract"]
-  B --> C["ASI:One story writer"]
-  C --> D["Two fictional hosts"]
-  D --> E["Audio + transcript 🎧"]
-  B --> F["Source-only preview"]
-  F --> E
+ A["Public link or text"] --> B["Fetch / extract"]
+ B --> C["Source-based story"]
+ C --> D["Single storyteller"]
+ D --> E["Listen 🎧 or read 📖"]
 ```
 
-- **The detective:** Reads source documents and public profiles.
-- **The storyteller:** Uses ASI:One to shape an original dramatic narrative.
-- **The hosts:** Trade lines with distinct browser voices where supported.
-- **The receipts:** Keeps the source and coverage limitations visible.
-
-### 🛠️ Under the hood
-
-| Ingredient | What it does |
-|---|---|
-| Fetch.ai uAgents | Agent identity, messaging and Agent Chat Protocol |
-| Agentverse | Intended public agent discovery after deployment |
-| ASI:One | Source-grounded narrative generation |
-| FastAPI | Document and link ingestion |
-| Web Speech API | Interactive podcast playback with available browser voices |
-| PDF, DOCX, EPUB parsers | Extract readable document text |
+The hosted app uses bounded public-source retrieval and a transparent extractive storytelling approach, with a browser voice for playback. The separate Fetch.ai/ASI:One prototype can generate longer model-written stories when configured with an API key.
 
 ## 🚀 Get the tea flowing
 
-### Option 1: The instant taste test
+### Instant taste test
 
-Download [index.html](index.html) and open it locally in a browser. Click **Try AgentNet episode**, then **Play episode**. It also supports an offline extractive preview for pasted text and plain-text files.
+Open [the live listening room](https://spill-the-tea-listening-room.shivam-bhatt9629.chatgpt.site). Paste an AgentNet GitHub link, or try the built-in sample and click **Listen**.
 
-### Option 2: The full listening room
+### Run the hosted worker locally
+
+The current live version is included in [storyteller/worker.mjs](storyteller/worker.mjs) (self-contained Worker ESM). The editable HTML and backend source are in [storyteller/](storyteller/).
 
 ```bash
 git clone https://github.com/shivambhatt35/spill-the-tea-agent.git
 cd spill-the-tea-agent
+npx wrangler dev storyteller/worker.mjs --compatibility-date 2026-12-18
+```
+
+Open the local development URL shown by Wrangler. The worker uses public source endpoints; calls can fail because of rate limits, availability or network access.
+
+### Full model-generated prototype with ASI:One
+
+```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-export ASI_ONE_API_KEY=YOUR_KEY  # optional: required for full AI-written episodes
+export ASI_ONE_API_KEY=YOUR_KEY
 uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
-Visit **http://127.0.0.1:8000**. Upload a source, choose a tone and duration, and enable ASI:One generation if you consent to sending extracted source text to that provider. Generate your episode, click Play, and enjoy.
+Open http://127.0.0.1:8000. This Python prototype also accepts PDF, DOCX and EPUB uploads. Explicitly enable cloud generation to send extracted text to ASI:One. The API key is required for full AI-generated stories.
 
-### Option 3: Talk to it as a Fetch.ai agent
+### Meet the Fetch.ai agent
 
 ```bash
 export AGENT_SEED="$(python -c 'import secrets; print(secrets.token_hex(32))')"
-export ASI_ONE_API_KEY=YOUR_KEY
 export AGENT_PORT=8001
 python agent.py
 ```
 
-Send a public GitHub, arXiv, or Agentverse link/address, or paste source text. The Agent Chat Protocol returns the episode as a script. The web listening room handles file uploads and speech playback. The public agent forwards submitted text to ASI:One when configured; do not send private documents to it.
+Send a public GitHub, arXiv or Agentverse link/address, or paste source text. The agent returns a single-narrator script using Agent Chat Protocol. With an ASI:One key configured it sends source text to ASI:One. Do not send confidential text to a public agent.
 
-To make the agent discoverable, run it with a reachable HTTPS endpoint, set `AGENT_ENDPOINT`, and register it in Agentverse following [Fetch.ai's launch guide](https://docs.agentverse.ai/documentation/launch-agents/agentverse-sdk/u-agents). Keep keys and seed phrases secret.
-
-## 🔥 Things to try
-
-- "Turn this repo into a three-minute podcast that makes the architecture sound like a plot twist."
-- "Explain this research paper like two hosts spilling the tea about a big scientific discovery."
-- "Tell me the story behind this Agentverse agent: what it promises, what it can do, and what remains untested."
-- "Give me the delicious book-club drama: characters, conflicts, big reveals and themes."
+To make it discoverable, run it with a reachable HTTPS endpoint, set `AGENT_ENDPOINT`, and follow [the Agentverse launch guide](https://docs.agentverse.ai/documentation/launch-agents/agentverse-sdk/u-agents). Never commit API keys or seed phrases.
 
 ## 🧾 The receipts (and limits)
 
-- GitHub ingestion reads the public README, not the entire codebase.
-- arXiv links read the abstract; upload the full paper for deeper coverage.
-- Agentverse links read public profiles, not private agent conversations.
-- Uploaded PDFs must contain extractable text; scanned PDFs need OCR.
-- Long documents may be sampled, which is marked.
-- With no ASI:One key or consent, expect a clearly labeled extractive preview, not a full model-written episode.
-- Generated narratives can make mistakes. Check important claims against the source.
-- No fabricated real-person gossip, quotes, scandals, or allegations.
-- **Local source ingestion/API tests passed; live ASI:One and hosted Agentverse registration are not yet tested or deployed.**
+- The deployed storyteller is source-extractive, not a full ASI:One model generation.
+- GitHub reads the public README, not the whole codebase. Agentverse reads public profile descriptions; arXiv reads the abstract. For deeper coverage paste or upload source material.
+- Private/unreachable links and arbitrary websites are not supported. Paste their text instead.
+- The hosted version accepts TXT, MD, JSON, CSV or PY; the Python prototype additionally reads PDFs, DOCX and EPUB.
+- No fabricated scandals, quotes, allegations or confidential conversations.
+- Browser speech voices vary by device.
+- Local API and story-builder tests passed. Live upstream source retrieval and Agentverse deployment have not been end-to-end tested.
 
 ```bash
 python test_demo.py
 ```
 
 ## 🏆 Built for AgentVerse Winterhack
-
-A playful way to discover what other hackers are building and actually remember their ideas.
 
 <div align="center">
 
